@@ -100,13 +100,19 @@ Se faltar um campo obrigatório ou a data estiver errada, o build para e mostra 
 ## Build e deploy na Hostinger
 
 ```bash
-npm run build                 # gera a pasta dist/
-cd dist && zip -r ../site.zip . && cd ..
+npm run pacote                # gera a pasta dist/ e o site.zip com o conteúdo dela
 ```
 
-No hPanel: **Arquivos → Gerenciador de Arquivos → `public_html`** → envie `site.zip` → **Extrair**.
+`npm run pacote` usa o `tar` que vem no Windows 10/11 e no macOS. No Linux, use `npm run build && cd dist && zip -r ../site.zip . && cd ..`.
 
-> ⚠️ O `.htaccess` é um arquivo oculto. Ele precisa ir junto (o `zip -r .` acima já inclui). Se compactar pelo Windows/macOS, confira se ele está no zip.
+> ⚠️ **Não use o `Compress-Archive` do PowerShell** (nem "Enviar para → Pasta compactada" sem conferir): ele grava os caminhos com `\` e, ao extrair na Hostinger, as pastas (`_astro`, `blog`, `sobre`…) viram arquivos soltos na raiz — o site abre sem estilo.
+
+No hPanel: **Sites → drigorlepski.com.br → Gerenciador de arquivos → `public_html`**:
+
+1. Ative "Mostrar arquivos ocultos" e apague o conteúdo antigo do `public_html`.
+2. Envie o `site.zip` → **Extrair**, deixando o campo de pasta **vazio** (senão a Hostinger cria uma subpasta `site/`) → apague o zip.
+3. Confira se estão lá o `.htaccess`, o `index.html` e as pastas `_astro`, `blog`, `sobre`…
+4. **Desempenho → CDN → Limpar cache** (a CDN da Hostinger está ativa no domínio).
 
 Sempre que mudar algo (inclusive um post novo do blog), rode o build e suba a pasta `dist/` de novo.
 

@@ -10,7 +10,8 @@
     "preview": "astro preview",
     "placeholders": "python3 scripts/gerar-placeholders.py",
     "check": "astro check",
-    "baixar-imagens": "node scripts/baixar-imagens-site-antigo.mjs"
+    "baixar-imagens": "node scripts/baixar-imagens-site-antigo.mjs",
+    "pacote": "astro build && tar -a -c -f site.zip -C dist ."
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
