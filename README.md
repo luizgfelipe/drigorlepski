@@ -43,7 +43,7 @@ scripts/gerar-placeholders.py
 |---|---|
 | Posts do blog | `src/content/blog/*.md` (ver "Blog" abaixo) |
 | WhatsApp, telefone, endereços, Instagram | `src/config/site.ts` |
-| Links dos vídeos (Reels do Instagram ou YouTube) | `src/config/site.ts` → `videos` |
+| Links dos vídeos (YouTube; também aceita Reels do Instagram) | `src/config/site.ts` → `videos` |
 | Depoimentos | `src/data/reviews.ts` |
 | Publicações científicas | `src/data/publications.ts` |
 | Imagens | `src/assets/images/` (mesmo nome de arquivo — ver `ASSETS.md`) |

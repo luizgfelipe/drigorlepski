@@ -55,9 +55,13 @@ Em `public/`: **`images/og-image.png`**, **`favicon.png`** (64×64) e **`apple-t
 
 ## Vídeos
 
-Os vídeos vêm dos Reels do Instagram (embed oficial, sem legenda). Os links ficam em `src/config/site.ts` → `videos`:
+Os vídeos são Shorts do YouTube. Os links ficam em `src/config/site.ts` → `videos`:
 
 - `apresentacao` — Home e Sobre
 - `hepatoBilioPancreatica` — página Cirurgia Hepato-Bílio-Pancreática
 
-Também aceita link do YouTube no lugar do Instagram. As capas `video-…-capa.jpg` só aparecem se o campo ficar vazio.
+O site mostra só a capa com o botão de play e carrega o player do YouTube (`youtube-nocookie`) quando a pessoa clica. Assim a página não baixa o JavaScript do YouTube sem necessidade, e o vídeo toca dentro do site.
+
+A capa vem do próprio YouTube (capa vertical dos Shorts, 720×1280). Logo depois de um upload, enquanto o YouTube ainda processa as miniaturas, o site usa automaticamente a próxima disponível (o primeiro quadro do vídeo) e passa para a capa boa sozinho quando ela fica pronta.
+
+Para trocar um vídeo, cole o link do YouTube (`youtube.com/shorts/…`, `youtu.be/…` ou `watch?v=…`) no campo e publique de novo. O vídeo precisa estar **Público** ou **Não listado** (não "Privado") e com a incorporação permitida. Também aceita link de Reel do Instagram. As capas `video-…-capa.jpg` só aparecem se o campo ficar vazio.

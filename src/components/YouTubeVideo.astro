@@ -17,15 +17,29 @@ interface Props {
 }
 
 const { id, poster, title } = Astro.props;
-// Com o ID preenchido, a capa vem do próprio YouTube. A miniatura "hqdefault" de um vídeo vertical
-// tem faixas pretas nas laterais; com object-fit: cover no quadro 9:16 sobra só o vídeo.
-const cover = id ? `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg` : '';
+// Com o ID preenchido, a capa vem do próprio YouTube, nesta ordem:
+// - oardefault: capa vertical 720×1280 dos Shorts (a melhor);
+// - hqdefault: 480×360 com faixas pretas nas laterais (o object-fit: cover corta as faixas);
+// - frame0: primeiro quadro, 268×480 — existe logo após o upload, antes das outras ficarem prontas.
+// Quando uma miniatura ainda não existe, o YouTube devolve uma imagem cinza de 120×90; o script abaixo
+// detecta isso e passa para a próxima.
+const thumb = (name: string) => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/${name}.jpg`;
+const cover = id ? thumb('oardefault') : '';
+const fallbacks = id ? [thumb('hqdefault'), thumb('frame0')].join(' ') : '';
 ---
 
 <div class="yt" data-yt-id={id || undefined} data-yt-title={title}>
   {
     cover ? (
-      <img class="yt__poster" src={cover} alt="" loading="lazy" width="310" height="551" />
+      <img
+        class="yt__poster"
+        src={cover}
+        alt=""
+        loading="lazy"
+        width="310"
+        height="551"
+        data-yt-fallbacks={fallbacks}
+      />
     ) : (
       <Img class="yt__poster" src={asset(poster)} alt="" width={310} height={551} densities={[1, 2]} />
     )
@@ -36,6 +50,24 @@ const cover = id ? `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.j
 </div>
 
 <script>
+  // capa: troca para a próxima miniatura se a atual não existir (erro ou cinza 120×90 do YouTube)
+  function checkPoster(img: HTMLImageElement) {
+    if (!img.complete) return;
+    if (img.naturalWidth > 120) return;
+    const [next, ...rest] = (img.dataset.ytFallbacks ?? '').split(' ').filter(Boolean);
+    if (!next) return;
+    img.dataset.ytFallbacks = rest.join(' ');
+    img.src = next;
+  }
+  const isPoster = (el: EventTarget | null): el is HTMLImageElement =>
+    el instanceof HTMLImageElement && el.dataset.ytFallbacks !== undefined;
+  for (const type of ['load', 'error']) {
+    document.addEventListener(type, (e) => isPoster(e.target) && checkPoster(e.target), true);
+  }
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLImageElement>('img[data-yt-fallbacks]').forEach(checkPoster);
+  });
+
   document.addEventListener('click', (event) => {
     const btn = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-yt-play]');
     if (!btn) return;

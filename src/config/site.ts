@@ -40,8 +40,8 @@ export const SITE = {
    * Vazio = aparece só a imagem de capa (src/assets/images/video-…-capa.jpg).
    */
   videos: {
-    apresentacao: 'https://www.instagram.com/reel/DZxLZKPEWqU/', // Home e Sobre
-    hepatoBilioPancreatica: 'https://www.instagram.com/reel/DbBNYBzE7fF/', // Página Cirurgia Hepato-Bílio-Pancreática
+    apresentacao: 'https://www.youtube.com/shorts/gsst-ID0lOs', // Home e Sobre
+    hepatoBilioPancreatica: 'https://www.youtube.com/shorts/Pg9TZJ0TLEM', // Página Cirurgia Hepato-Bílio-Pancreática
   },
 } as const;
 
